@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chat | CourtSlot</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script defer src="/js/api.js"></script>
+    <script defer src="/js/app.js"></script>
+</head>
+<body data-page="chat" th:attr="data-facility-id=${facilityId}">
+<header class="topbar"><a class="brand" href="/">CourtSlot<span>.</span></a><nav><a id="chat-facility-link" href="/">Facility</a></nav></header>
+<main class="chat-page">
+    <a class="back-link" id="chat-back" href="/">← Back</a>
+    <section class="chat-card">
+        <div class="chat-heading"><p class="eyebrow">FACILITY CHAT</p><h1 id="chat-facility">Loading…</h1><p class="muted" id="chat-conversation"></p></div>
+        <div class="messages" id="messages"></div>
+        <div class="notice error" data-notice hidden></div>
+        <form id="chat-form" class="chat-form">
+            <textarea name="content" rows="2" maxlength="2000" placeholder="Write a message..." required></textarea>
+            <button class="button" type="submit">Send message</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Facility | CourtSlot</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script defer src="/js/api.js"></script>
+    <script defer src="/js/app.js"></script>
+</head>
+<body data-page="facility" th:attr="data-facility-id=${facilityId}">
+<header class="topbar">
+    <a class="brand" href="/">CourtSlot<span>.</span></a>
+    <nav id="facility-nav" data-account-nav><a href="/">All facilities</a></nav>
+</header>
+<main class="page-main">
+    <a class="back-link" href="/">← All facilities</a>
+    <div class="notice error" data-notice hidden></div>
+    <section class="facility-intro">
+        <div class="detail-art" id="facility-art">
+            <span class="sport-tag" id="facility-sport"></span>
+            <span class="court-icon" aria-hidden="true">●</span>
+            <span class="facility-avatar-badge" id="facility-avatar"></span>
+        </div>
+        <div>
+            <p class="eyebrow" id="facility-sport-label"></p>
+            <h1 id="facility-name">Loading facility…</h1>
+            <p class="muted" id="facility-address"></p>
+            <p class="rate"><strong id="facility-rate"></strong> per hour, per court</p>
+            <a class="button button-outline" id="facility-chat">Message the owner</a>
+        </div>
+    </section>
+    <section class="facility-gallery" id="facility-gallery" aria-label="Facility photos" hidden></section>
+    <section class="schedule-panel">
+        <div class="section-heading">
+            <div><p class="eyebrow">COURT AVAILABILITY</p><h2>Choose your court &amp; time</h2></div>
+            <form id="date-form" class="date-picker">
+                <label for="date">Booking date</label>
+                <input id="booking-date" name="date" type="date" th:value="${date}" required>
+            </form>
+        </div>
+        <p class="muted">Each time block is one hour. Select one or more available court sessions.</p>
+        <div class="schedule-legend" id="schedule-legend"></div>
+        <form id="booking-form">
+            <div class="schedule-wrap">
+                <table class="timetable">
+                    <thead>
+                    <tr><th scope="col">Court</th>
+                        <th scope="col">08:00</th><th scope="col">09:00</th><th scope="col">10:00</th>
+                        <th scope="col">11:00</th><th scope="col">12:00</th><th scope="col">13:00</th>
+                        <th scope="col">14:00</th><th scope="col">15:00</th><th scope="col">16:00</th>
+                        <th scope="col">17:00</th><th scope="col">18:00</th><th scope="col">19:00</th>
+                        <th scope="col">20:00</th><th scope="col">21:00</th></tr>
+                    </thead>
+                    <tbody id="timetable-body"></tbody>
+                </table>
+            </div>
+            <div class="booking-submit" id="booking-submit">
+                <p class="muted">Your selected sessions are held while the owner reviews your request.</p>
+                <button class="button" type="submit">Request selected sessions</button>
+            </div>
+        </form>
+    </section>
+</main>
+<footer>© 2026 CourtSlot <span>Made for the love of the game.</span></footer>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const date = document.querySelector("#booking-date");
+        date.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        date.addEventListener("change", () => {
+            const query = new URLSearchParams({ date: date.value });
+            window.location.assign(`${location.pathname}?${query}`);
+        });
+    });
+</script>
+</body>
+</html>

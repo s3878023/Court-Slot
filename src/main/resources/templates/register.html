@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Join CourtSlot</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script defer src="/js/api.js"></script>
+    <script defer src="/js/app.js"></script>
+</head>
+<body class="auth-page" data-page="register">
+<a class="brand auth-brand" href="/">CourtSlot<span>.</span></a>
+<main class="auth-card">
+    <p class="eyebrow">GET IN THE GAME</p>
+    <h1>Create your account.</h1>
+    <p class="muted">Book a court or connect with players.</p>
+    <div class="notice error" data-notice hidden></div>
+    <form id="auth-form" class="form-stack">
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Password<input name="password" type="password" minlength="8" maxlength="64" required autocomplete="new-password"><small>8 to 64 characters.</small></label>
+        <label>I am a
+            <select name="role" required>
+                <option value="PLAYER">Player looking to book</option>
+                <option value="OWNER">Facility owner</option>
+            </select>
+        </label>
+        <button class="button full" type="submit">Create account</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
+</main>
+</body>
+</html>

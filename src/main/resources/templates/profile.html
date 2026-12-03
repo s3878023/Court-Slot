@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My profile | CourtSlot</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script defer src="/js/api.js"></script>
+    <script defer src="/js/app.js"></script>
+</head>
+<body data-page="profile">
+<header class="topbar"><a class="brand" href="/">CourtSlot<span>.</span></a><nav data-account-nav></nav></header>
+<main class="page-main profile-page">
+    <p class="eyebrow">YOUR ACCOUNT</p>
+    <h1>My profile</h1>
+    <p class="muted">Update your profile information and avatar.</p>
+    <div class="notice error" data-notice hidden></div>
+    <section class="dashboard-section profile-card">
+        <div class="profile-heading">
+            <img id="profile-avatar" class="profile-avatar" alt="Profile avatar" hidden>
+            <div><h2 id="profile-username"></h2><p class="muted">Your avatar is visible with your account.</p></div>
+        </div>
+        <form id="avatar-form" class="form-stack">
+            <label>Avatar image<input type="file" name="image" accept="image/png,image/jpeg"></label>
+            <p class="form-hint">PNG or JPEG, maximum 20 MB.</p>
+            <div class="profile-actions">
+                <button class="button" type="submit">Upload avatar</button>
+                <button class="button button-outline" id="remove-avatar" type="button">Remove avatar</button>
+            </div>
+        </form>
+    </section>
+    <section class="dashboard-section profile-card">
+        <h2>Personal details</h2>
+        <form id="profile-form" class="form-stack">
+            <label>Date of birth<input id="profile-date-of-birth" name="dateOfBirth" type="date"></label>
+            <label>Gender
+                <select id="profile-gender" name="gender">
+                    <option value="">Prefer not to specify</option>
+                    <option value="FEMALE">Female</option>
+                    <option value="MALE">Male</option>
+                    <option value="NON_BINARY">Non-binary</option>
+                    <option value="OTHER">Other</option>
+                    <option value="PREFER_NOT_TO_SAY">Prefer not to say</option>
+                </select>
+            </label>
+            <button class="button" type="submit">Save profile</button>
+        </form>
+    </section>
+</main>
+<footer>© 2026 CourtSlot <span>Made for the love of the game.</span></footer>
+</body>
+</html>
