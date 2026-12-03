@@ -2,6 +2,8 @@
 
 CourtSlot is a Spring Boot sports-facility booking application. Players can browse facilities, choose courts and one-hour time blocks, request bookings, and chat with owners. Owners can manage courts and approve or decline booking requests. Pending and approved requests reserve their time slots.
 
+Java code is grouped by responsibility under `com.courtslot`: `api` for REST endpoints and API errors, `web` for page and media controllers, `domain` for JPA entities, `repository` for persistence access, `service` for business logic and image storage, `security` for JWT authentication, and `config` for application configuration and startup data migration.
+
 ## Run locally in IntelliJ
 
 Reload the Maven project and run `CourtSlotApplication`. Set `APP_JWT_SECRET` in the run configuration to a random secret of at least 32 characters so API-backed website registration and login can issue access tokens. The local H2 database is stored under `data`. New accounts are created through registration; no sample accounts or bookings are loaded.
