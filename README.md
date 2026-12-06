@@ -53,3 +53,14 @@ The existing Thymeleaf website now calls these same API endpoints for registrati
 The API is stateless and access tokens expire after 12 hours; clients should discard them on logout and ask the user to log in again after expiry.
 
 This is a development foundation, not a production deployment recipe. Before serving real customers, configure production secrets and database credentials, HTTPS, backups, monitoring, rate limits, email verification, and a deployment-specific CORS policy.
+
+## Mobile app
+
+The Expo app is in `mobile/`. Start it after the CourtSlot backend is running:
+
+```powershell
+cd mobile
+npm start
+```
+
+Use `npm run android`, `npm run ios`, or `npm run web` for a specific target. Set `EXPO_PUBLIC_API_URL` in `mobile/.env` for a device or custom backend address. The default Android emulator address is `http://10.0.2.2:8080/api/v1`; iOS simulator and web use `http://localhost:8080/api/v1`.
