@@ -51,7 +51,7 @@ public class BookingService {
                                          List<RequestedSlot> selections) {
         if (date == null || date.isBefore(LocalDate.now()) || selections == null
                 || selections.isEmpty() || selections.size() > MAX_SELECTED_SLOTS
-                || selections.contains(null)) {
+                || selections.stream().anyMatch(selection -> selection == null)) {
             throw new BookingException(HttpStatus.BAD_REQUEST,
                     "Choose a future date and up to 50 available court sessions.");
         }
